@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peringatan Suhu Panas - Hazards in Focus Extreme Heat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #ff7e30, #ff5500);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .alert-container {
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .alert-header {
+            background: linear-gradient(to right, #ff5500, #ff3300);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .alert-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .alert-header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .warning-icon {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        .identity-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin: 15px auto;
+            max-width: 500px;
+            font-size: 0.9rem;
+        }
+        
+        .alert-content {
+            padding: 25px;
+        }
+        
+        .alert-section {
+            margin-bottom: 20px;
+        }
+        
+        .alert-section h2 {
+            color: #ff6600;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ffcc00;
+        }
+        
+        .alert-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .recommended-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-card {
+            background: linear-gradient(to bottom right, #fff, #f8f8f8);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #ffcc00;
+            transition: transform 0.3s ease;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .action-card i {
+            font-size: 1.8rem;
+            color: #ff6600;
+            margin-bottom: 12px;
+        }
+        
+        .action-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #ff6600;
+        }
+        
+        .action-card p {
+            font-size: 1rem;
+            color: #555;
+        }
+        
+        .help-section {
+            background: linear-gradient(to bottom right, #e6f7ff, #ffffff);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #3399ff;
+        }
+        
+        .help-section h2 {
+            color: #0066cc;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        
+        .help-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .emergency-contact {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .emergency-contact:hover {
+            background-color: #ff3300;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #333;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .target-group {
+            background-color: #fff4e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9900;
+        }
+        
+        .target-group h3 {
+            color: #ff6600;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            .alert-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .alert-header p {
+                font-size: 1rem;
+            }
+            
+            .recommended-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .alert-header {
+                padding: 15px;
+            }
+            
+            .alert-content {
+                padding: 15px;
+            }
+            
+            .alert-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .action-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="alert-container">
+        <div class="alert-header">
+            <div class="warning-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h1>PERINGATAN SUHU PANAS!</h1>
+            <p>Suhu berbahaya diperkirakan melanda kota hari ini. Area pusat kota dan pemukiman padat akan terasa lebih panas karena Urban Heat Island, yang dapat meningkatkan risiko heatstroke dan kelelahan akibat panas.</p>
+            
+            <div class="identity-badge">
+                <strong>Nama: Ambiya Rayana Maulidan | Sesi: 3 | Aktivitas: Hazards in Focus Extreme Heat</strong>
+            </div>
+        </div>
+        
+        <div class="alert-content">
+            <div class="target-group">
+                <h3>Kelompok Sasaran:</h3>
+                <p>Penduduk perkotaan berpenghasilan rendah. Mereka tinggal di kawasan padat dengan suhu lebih tinggi dan memiliki akses terbatas pada pendingin udara maupun layanan kesehatan, sehingga sangat rentan terhadap dampak panas ekstrem.</p>
+            </div>
+            
+            <div class="alert-section">
+                <h2>Tindakan yang Direkomendasikan:</h2>
+                <div class="recommended-actions">
+                    <div class="action-card">
+                        <i class="fas fa-tint"></i>
+                        <h3>Tetap Terhidrasi</h3>
+                        <p>Minum air sesering mungkin, jangan menunggu haus. Bawalah botol air minum saat bepergian.</p>
+                    </div>
+                    
+                    <div class="action-card">
+                        <i class="fas fa-sun"></i>
+                        <h3>Hindari Aktivitas di Luar</h3>
+                        <p>Hindari aktivitas luar ruangan pukul 11.00–16.00, cari tempat teduh bila terpaksa keluar.</p>
+                    </div>
+                    
+                    <div class="action-card">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>Pakailah Pakaian yang Tepat</h3>
+                        <p>Gunakan pakaian longgar dan terang, kenali gejala stres panas seperti pusing atau mual.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="help-section">
+                <h2>Butuh Bantuan?</h2>
+                <p>Kunjungi pusat komunitas terdekat atau hubungi layanan darurat 119 bila muncul gejala parah.</p>
+                <a href="tel:119" class="emergency-contact">
+                    <i class="fas fa-phone"></i> Hubungi Layanan Darurat: 119
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© Selalu waspada dan jaga kesehatan.</p>
+        </div>
+    </div>
+
+    <script>
+        // Menambahkan efek interaktif sederhana
+        document.addEventListener('DOMContentLoaded', function() {
+            const actionCards = document.querySelectorAll('.action-card');
+            
+            actionCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('highlight');
+                });
+            });
+            
+            // Animasi untuk elemen saat dimuat
+            const alertContainer = document.querySelector('.alert-container');
+            alertContainer.style.opacity = 0;
+            alertContainer.style.transform = 'translateY(20px)';
+            
+            let opacity = 0;
+            let position = 20;
+            const fadeIn = setInterval(() => {
+                if (opacity >= 1) {
+                    clearInterval(fadeIn);
+                } else {
+                    opacity += 0.05;
+                    position -= 1;
+                    alertContainer.style.opacity = opacity;
+                    alertContainer.style.transform = `translateY(${position}px)`;
+                }
+            }, 50);
+        });
+    </script>
+</body>
+</html>
